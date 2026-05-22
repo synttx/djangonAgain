@@ -1,0 +1,29 @@
+{% extends 'city_app/base.html' %}
+
+{% block content %}
+<section class="section-header" style="margin-top: 60px;">
+    <h1 class="section-title" id="page-title">Новини міста</h1>
+    <p class="section-desc">Будьте в курсі найважливіших подій, культурних заходів та інфраструктурних проєктів столиці.</p>
+</section>
+
+<div class="news-grid" id="news-grid">
+    {% for item in news %}
+    <article class="news-card" id="news-item-{{ item.id }}">
+        <div class="news-image-fallback">
+            <span class="news-image-decor">📰</span>
+            <span class="news-card-badge">{{ item.category }}</span>
+        </div>
+        <div class="news-body">
+            <div class="news-meta">
+                <span class="news-date">📅 {{ item.date }}</span>
+            </div>
+            <h2 class="news-card-title">{{ item.title }}</h2>
+            <p class="news-excerpt">{{ item.excerpt }}</p>
+            <p style="color: var(--text-muted); font-size: 13px; margin-top: auto; border-top: 1px solid var(--border-glass); padding-top: 15px;">
+                {{ item.content }}
+            </p>
+        </div>
+    </article>
+    {% endfor %}
+</div>
+{% endblock %}

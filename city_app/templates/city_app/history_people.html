@@ -1,0 +1,35 @@
+{% extends 'city_app/base.html' %}
+
+{% block content %}
+<section class="section-header" style="margin-top: 60px;">
+    <h1 class="section-title" id="page-title">Видатні кияни</h1>
+    <p class="section-desc">Київ виплекав та надихнув безліч геніальних людей, які змінили світову культуру, науку, спорт та мистецтво.</p>
+</section>
+
+<nav class="history-nav" id="history-tabs">
+    <a href="{% url 'history_main' %}" class="history-tab {% if sub_section == 'main' %}active{% endif %}" id="tab-main">📖 Загальна історія</a>
+    <a href="{% url 'history_people' %}" class="history-tab {% if sub_section == 'people' %}active{% endif %}" id="tab-people">👥 Видатні кияни</a>
+    <a href="{% url 'history_photos' %}" class="history-tab {% if sub_section == 'photos' %}active{% endif %}" id="tab-photos">🖼️ Історичні фото</a>
+</nav>
+
+<div class="people-grid" id="people-grid">
+    {% for person in people %}
+    <div class="person-card" id="person-card-{{ forloop.counter }}">
+        <div class="person-avatar">
+            {% if person.name == 'Ігор Сікорський' %}✈️
+            {% elif person.name == 'Казимир Малевич' %}🎨
+            {% elif person.name == 'Валерій Лобановський' %}⚽
+            {% elif person.name == 'Леся Українка' %}✍️
+            {% else %}👤
+            {% endif %}
+        </div>
+        <div class="person-meta">
+            <h2 class="person-name">{{ person.name }}</h2>
+            <span class="person-years">{{ person.years }}</span>
+        </div>
+        <div class="person-role">{{ person.role }}</div>
+        <p class="person-achievement">{{ person.achievement }}</p>
+    </div>
+    {% endfor %}
+</div>
+{% endblock %}

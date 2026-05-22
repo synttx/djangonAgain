@@ -1,0 +1,45 @@
+{% extends 'city_app/base.html' %}
+
+{% block content %}
+<section class="section-header" style="margin-top: 60px;">
+    <h1 class="section-title" id="page-title">Керівництво міста</h1>
+    <p class="section-desc">Органи міського самоврядування та ключові посадові особи, які працюють на благо та розвиток Києва.</p>
+</section>
+
+<section class="mayor-card" id="mayor-section">
+    <div class="mayor-img-container">
+        <div class="mayor-avatar">👑</div>
+        <div>
+            <h3 class="mayor-img-title">{{ mayor.name }}</h3>
+            <span class="mayor-img-pos">{{ mayor.position }}</span>
+        </div>
+    </div>
+    <div>
+        <div class="mayor-info-pos">{{ mayor.position }}</div>
+        <h2 class="mayor-name" id="mayor-name">{{ mayor.name }}</h2>
+        <p class="mayor-bio">{{ mayor.bio }}</p>
+        
+        <h4 class="mayor-focus-title">Пріоритетні напрямки роботи:</h4>
+        <ul class="mayor-focus-list">
+            {% for focus in mayor.focus_areas %}
+            <li>{{ focus }}</li>
+            {% endfor %}
+        </ul>
+    </div>
+</section>
+
+<section style="margin-top: 60px;">
+    <h2 class="deputies-title" id="deputies-title">Заступники голови КМДА</h2>
+    <div class="deputies-grid" id="deputies-grid">
+        {% for deputy in deputies %}
+        <div class="deputy-card">
+            <div class="deputy-icon">👤</div>
+            <div>
+                <h3 class="deputy-name">{{ deputy.name }}</h3>
+                <span class="deputy-pos">{{ deputy.position }}</span>
+            </div>
+        </div>
+        {% endfor %}
+    </div>
+</section>
+{% endblock %}

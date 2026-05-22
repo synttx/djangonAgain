@@ -1,0 +1,27 @@
+{% extends 'city_app/base.html' %}
+
+{% block content %}
+<section class="section-header" style="margin-top: 60px;">
+    <h1 class="section-title" id="page-title">Історія міста Києва</h1>
+    <p class="section-desc">Київ — колиска слов'янської цивілізації, велична столиця з понад 1500-річною історією перемог, руйнувань та відроджень.</p>
+</section>
+
+<nav class="history-nav" id="history-tabs">
+    <a href="{% url 'history_main' %}" class="history-tab {% if sub_section == 'main' %}active{% endif %}" id="tab-main">📖 Загальна історія</a>
+    <a href="{% url 'history_people' %}" class="history-tab {% if sub_section == 'people' %}active{% endif %}" id="tab-people">👥 Видатні кияни</a>
+    <a href="{% url 'history_photos' %}" class="history-tab {% if sub_section == 'photos' %}active{% endif %}" id="tab-photos">🖼️ Історичні фото</a>
+</nav>
+
+<div class="timeline-container" id="history-timeline">
+    {% for item in timeline %}
+    <div class="timeline-item" id="timeline-item-{{ forloop.counter }}">
+        <div class="timeline-dot"></div>
+        <div class="timeline-year">{{ item.year }}</div>
+        <div class="timeline-content">
+            <h3 class="timeline-title">{{ item.title }}</h3>
+            <p class="timeline-desc">{{ item.desc }}</p>
+        </div>
+    </div>
+    {% endfor %}
+</div>
+{% endblock %}

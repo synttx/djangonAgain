@@ -1,0 +1,52 @@
+{% extends 'city_app/base.html' %}
+
+{% block content %}
+<section class="section-header" style="margin-top: 60px;">
+    <h1 class="section-title" id="page-title">Контактні телефони служб</h1>
+    <p class="section-desc">Довідник екстрених служб та комунальних підприємств міста Києва. Зберігайте корисні номери для швидкого зв'язку.</p>
+</section>
+
+<div class="contacts-section" id="contacts-container">
+    
+    
+    <div>
+        <h2 style="font-size: 24px; margin-bottom: 24px; display: flex; align-items: center; gap: 12px; color: #f87171;">
+            <span style="font-size: 28px;">🚨</span> Екстрені служби
+        </h2>
+        <div class="contact-card-list" id="emergency-list">
+            {% for contact in emergency_contacts %}
+            <div class="contact-item emergency" id="emergency-item-{{ forloop.counter }}">
+                <div class="contact-info">
+                    <h3 class="contact-name">{{ contact.name }}</h3>
+                    <p class="contact-desc">{{ contact.desc }}</p>
+                </div>
+                <a href="tel:{{ contact.phone }}" class="contact-phone-btn" title="Подзвонити">
+                    📞 {{ contact.phone }}
+                </a>
+            </div>
+            {% endfor %}
+        </div>
+    </div>
+    
+    
+    <div>
+        <h2 style="font-size: 24px; margin-bottom: 24px; display: flex; align-items: center; gap: 12px; color: var(--accent-blue-light);">
+            <span style="font-size: 28px;">🛠️</span> Комунальні служби
+        </h2>
+        <div class="contact-card-list" id="utility-list">
+            {% for contact in utility_contacts %}
+            <div class="contact-item utility" id="utility-item-{{ forloop.counter }}">
+                <div class="contact-info">
+                    <h3 class="contact-name">{{ contact.name }}</h3>
+                    <p class="contact-desc">{{ contact.desc }}</p>
+                </div>
+                <a href="tel:{{ contact.phone }}" class="contact-phone-btn" title="Подзвонити">
+                    📞 {{ contact.phone }}
+                </a>
+            </div>
+            {% endfor %}
+        </div>
+    </div>
+    
+</div>
+{% endblock %}

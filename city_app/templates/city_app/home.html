@@ -1,0 +1,33 @@
+{% extends 'city_app/base.html' %}
+
+{% block content %}
+
+<section class="hero">
+    <div class="hero-tagline">Столиця України • Місто-Герой</div>
+    <h1 class="hero-title" id="main-title">Величне Місто Київ</h1>
+    <p class="hero-subtitle">
+        Ласкаво просимо на офіційний міський портал Києва — серця України, центру багатовікової історії, культури, сучасних технологій та незламного духу українського народу.
+    </p>
+    <div class="hero-buttons">
+        <a href="{% url 'history_main' %}" class="btn btn-primary" id="btn-discover">Дізнатися історію</a>
+        <a href="{% url 'news' %}" class="btn btn-outline" id="btn-news">Останні новини</a>
+    </div>
+</section>
+
+<section class="glass-panel" id="intro-panel">
+    <h2 style="font-size: 28px; margin-bottom: 16px; color: var(--accent-gold);">Київ сьогодні</h2>
+    <p style="color: var(--text-secondary); margin-bottom: 24px;">
+        Київ — один із найдавніших та найвеличніших мегаполісів Європи. Він поєднує в собі унікальну стародавню архітектуру золотих куполів Софії Київської, затишні зелені пагорби Дніпра та сучасну інноваційну екосистему для бізнесу й розвитку. Місто живе, працює та розвивається, демонструючи всьому світу взірець стійкості та незламності.
+    </p>
+    
+    
+    <div class="stats-grid" id="stats-grid">
+        {% for stat in stats %}
+        <div class="stat-card">
+            <div class="stat-val">{{ stat.value }}</div>
+            <div class="stat-lbl">{{ stat.label }}</div>
+        </div>
+        {% endfor %}
+    </div>
+</section>
+{% endblock %}

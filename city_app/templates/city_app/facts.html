@@ -1,0 +1,28 @@
+{% extends 'city_app/base.html' %}
+
+{% block content %}
+<section class="section-header" style="margin-top: 60px;">
+    <h1 class="section-title" id="page-title">Цікаві факти про місто</h1>
+    <p class="section-desc">Київ — місто дивовижних рекордів, багатовікових традицій та загадкових куточків. Дізнайтеся більше про його унікальність.</p>
+</section>
+
+<div class="bento-grid" id="facts-grid">
+    {% for fact in facts %}
+    
+    <div class="bento-item {% if forloop.counter == 1 or forloop.counter == 4 %}span-2{% endif %}" id="fact-card-{{ forloop.counter }}">
+        <div class="bento-icon">
+            {% if fact.icon == 'metro' %}🚇
+            {% elif fact.icon == 'leaf' %}🍃
+            {% elif fact.icon == 'road' %}🧭
+            {% elif fact.icon == 'cake' %}🍰
+            {% elif fact.icon == 'helicopter' %}🛸
+            {% elif fact.icon == 'paint' %}🎨
+            {% else %}✨
+            {% endif %}
+        </div>
+        <h2 class="bento-title">{{ fact.title }}</h2>
+        <p class="bento-desc">{{ fact.desc }}</p>
+    </div>
+    {% endfor %}
+</div>
+{% endblock %}

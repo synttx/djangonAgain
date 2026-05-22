@@ -1,0 +1,96 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{{ title }} | Київ - Офіційний вебпортал міста-героя</title>
+    <meta name="description" content="Офіційний інформаційний портал столиці України міста-героя Києва. Дізнавайтеся новини, історичні факти, контакти служб та інформацію про керівництво міста.">
+    
+    <link rel="icon" type="image/png" href="https://upload.wikimedia.org/wikipedia/commons/e/e0/Coat_of_arms_of_Kyiv.svg">
+    
+    <link rel="stylesheet" href="{% static 'city_app/style.css' %}">
+</head>
+<body>
+
+    
+    <header class="header">
+        <div class="container nav-wrapper">
+            <a href="{% url 'home' %}" class="logo-link" id="logo">
+                <div class="logo-icon">К</div>
+                <span class="logo-text">КИЇВ PORTAL</span>
+            </a>
+            
+            <button class="menu-toggle" id="menu-toggle" aria-label="Відкрити меню">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+            
+            <nav class="nav-list" id="nav-list">
+                <a href="{% url 'home' %}" class="nav-link {% if request.path == '/' %}active{% endif %}" id="nav-home">Головна</a>
+                <a href="{% url 'news' %}" class="nav-link {% if '/news' in request.path %}active{% endif %}" id="nav-news">Новини міста</a>
+                <a href="{% url 'management' %}" class="nav-link {% if '/management' in request.path %}active{% endif %}" id="nav-management">Керівництво</a>
+                <a href="{% url 'facts' %}" class="nav-link {% if '/facts' in request.path %}active{% endif %}" id="nav-facts">Факти про місто</a>
+                <a href="{% url 'contacts' %}" class="nav-link {% if '/contacts' in request.path %}active{% endif %}" id="nav-contacts">Контакти служб</a>
+                <a href="{% url 'history_main' %}" class="nav-link {% if '/history' in request.path %}active{% endif %}" id="nav-history">Історія міста</a>
+            </nav>
+        </div>
+    </header>
+
+    
+    <main class="container" style="min-height: calc(100vh - 200px); padding-bottom: 60px;">
+        
+        
+        {% if invalid_path_redirect %}
+        <div class="invalid-path-banner" id="invalid-path-alert">
+            <div class="invalid-path-icon">⚠️</div>
+            <div class="invalid-path-text">
+                Шлях <span>{{ original_path }}</span> не існує. Відповідно до Завдання №2, вас автоматично переспрямовано до офіційного розділу <strong>"{{ title }}"</strong>.
+            </div>
+        </div>
+        {% endif %}
+
+        {% block content %}
+        {% endblock %}
+    </main>
+
+    
+    <footer class="footer">
+        <div class="container footer-wrapper">
+            <div class="footer-logo">
+                <span>© 2026</span> КИЇВ PORTAL. Всі права захищені.
+            </div>
+            <div class="footer-links">
+                <a href="{% url 'home' %}">Головна</a>
+                <a href="{% url 'news' %}">Новини</a>
+                <a href="{% url 'history_main' %}">Історія</a>
+                <a href="{% url 'contacts' %}">Контакти</a>
+            </div>
+        </div>
+    </footer>
+
+    
+    <script>
+        const toggleBtn = document.getElementById('menu-toggle');
+        const navList = document.getElementById('nav-list');
+        
+        if (toggleBtn && navList) {
+            toggleBtn.addEventListener('click', () => {
+                navList.classList.toggle('open');
+                toggleBtn.querySelectorAll('span').forEach((span, index) => {
+                    if (navList.classList.contains('open')) {
+                        if (index === 0) span.style.transform = 'translateY(8px) rotate(45deg)';
+                        if (index === 1) span.style.opacity = '0';
+                        if (index === 2) span.style.transform = 'translateY(-8px) rotate(-45deg)';
+                    } else {
+                        if (index === 0) span.style.transform = 'none';
+                        if (index === 1) span.style.opacity = '1';
+                        if (index === 2) span.style.transform = 'none';
+                    }
+                });
+            });
+        }
+    </script>
+</body>
+</html>
